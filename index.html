@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ai娜娜：用動力與科學訓練迴路，練出真正能開口的英文。">
+  <title>ai娜娜｜讓英文回歸簡單</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到主要內容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="assets/ai/brandLogo.svg" alt="ai娜娜">
+        <span class="brand-text">
+          <b>ai 娜娜</b>
+          <small>ainana.c2.world</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="主導航">
+        <a href="method.html">訓練方法</a>
+        <a href="#episodes">場景短片</a>
+        <a href="#human">為什麼要學</a>
+      </nav>
+
+      <div class="header-right">
+        <a class="header-cta" data-product="student" href="/login">開始訓練 →</a>
+        <button class="mobile-menu-toggle" id="menuToggle" aria-label="切換選單" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <!-- Hero Section -->
+    <section class="wrap hero">
+      <div class="hero-copy">
+        <p class="eyebrow">AI 時代的英文學習新常識</p>
+        <h1>英文沒那麼高深。<br><em>關鍵是動力啊。</em></h1>
+        <p class="lead">
+          教材、補習、線上課到處都是。ai 娜娜不再給你硬塞更多知識，而是用動力與科學訓練迴路，讓「聽得懂」變成「下一秒就能脫口而出」。
+        </p>
+
+        <div class="actions">
+          <a class="button" data-product="student" href="/login">開始第一輪訓練 →</a>
+          <a class="button secondary" href="#episodes">看 1 分鐘實戰短片</a>
+        </div>
+
+        <ul class="proof-list">
+          <li>單字始終活在句子裡</li>
+          <li>開口輸出優先於輸入</li>
+          <li>真實語感兼顧會考學測</li>
+        </ul>
+      </div>
+
+      <!-- App Overview Card -->
+      <div class="hero-visual-wrapper">
+        <div class="hero-mockup-card">
+          <div class="mockup-header">
+            <div class="companion-badge">
+              <img class="companion-avatar" src="assets/ai/nana-card-icon.png" alt="NaNa">
+              <div class="companion-meta">
+                <b>娜娜 · AI 伴侶</b>
+                <small><i></i>15 分鐘每日迴路</small>
+              </div>
+            </div>
+            <div class="streak-pill">
+              <img src="assets/ai/iconFlame.svg" alt="Flame">
+              <span>連續 12 天</span>
+            </div>
+          </div>
+
+          <div class="mockup-body">
+            <span class="lesson-tag">一輪訓練的真實節奏</span>
+            <h3>從「卡住」到「脫口而出」</h3>
+            <p>不堆砌長篇文法，每輪只圍繞當前卡點詞塊完成三次不同情境的相遇。</p>
+
+            <ol class="rhythm-steps">
+              <li><b>01 · 磨耳輸入</b><span>在生活故事與標準原聲中先聽熟</span></li>
+              <li><b>02 · 思維腳手架</b><span>用語序提示繞開心算翻譯</span></li>
+              <li><b>03 · 主動輸出</b><span>蓋上提示，跟著節拍直接開口</span></li>
+            </ol>
+
+            <a class="hero-video-link" href="#episodes">
+              <span class="voice-icon" aria-hidden="true">▶</span>
+              <span class="voice-label">
+                <b>觀看真實場景短片</b>
+                <small>看看家長和孩子怎麼在日常裡用起來</small>
+              </span>
+            </a>
+
+            <div class="mascot-bubble">
+              <img src="assets/ai/emotions/nana-cheer-sq.png" alt="鼓勵">
+              <span>「別求完美，跟著節拍先把它說出來！」</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1 分鐘場景實戰（YouTube 豎屏劇場） -->
+    <section id="episodes" class="section wrap episodes-section">
+      <div class="section-heading">
+        <p class="eyebrow">1 分鐘場景實戰</p>
+        <h2>看真實生活裡，ai 娜娜怎麼用。</h2>
+        <p class="section-lead">不講抽象概念，直接看具體日常裡的痛點解法與系統實作。</p>
+      </div>
+
+      <div class="episodes-theater" id="episodesTheater">
+        <div class="portrait-stage">
+          <div class="portrait-frame" id="episodePlayerStage">
+            <!-- JS 依 config.js 渲染封面與點擊載入 YouTube Facade -->
+          </div>
+        </div>
+
+        <div class="episodes-panel">
+          <div class="episode-tablist" id="episodeTablist" role="tablist" aria-label="選擇場景短片"></div>
+          <div class="episode-detail" id="episodeDetail" role="tabpanel" tabindex="0"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 認知祛魅 -->
+    <section class="section wrap">
+      <div class="section-heading">
+        <p class="eyebrow">認知祛魅</p>
+        <h2>學英文最容易混淆的三件事</h2>
+        <p class="section-lead">知道和做到之間，不缺一門新課，缺的是足夠多次、足夠自然的提取與調用。</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-cell featured">
+          <div class="icon-box">
+            <img src="assets/ai/navLearn.svg" alt="">
+          </div>
+          <del>我能聽懂</del>
+          <small>不等於</small>
+          <strong>我能立刻說出來</strong>
+          <p>聽懂只動用了被動理解網路，脫口而出需要毫秒級的口說提取通路。聽懂 100 遍，不如親自把詞塊組裝說出 1 遍。</p>
+        </article>
+
+        <div class="bento-cell-stack">
+          <article class="bento-mini-cell">
+            <div class="icon-box">
+              <img src="assets/ai/journey.svg" alt="">
+            </div>
+            <del>我背過這個單字</del>
+            <small>不等於</small>
+            <strong>我能在句子裡用出來</strong>
+          </article>
+
+          <article class="bento-mini-cell">
+            <div class="icon-box">
+              <img src="assets/ai/energy.svg" alt="">
+            </div>
+            <del>我收藏了很多課程</del>
+            <small>不等於</small>
+            <strong>我今天真的開口練了</strong>
+          </article>
+        </div>
+      </div>
+
+      <div class="quote-banner">
+        <b>「笨蛋，關鍵是動力啊。」</b>
+        <p>當知識唾手可得，真正稀缺的是讓人開始、堅持，並一次次主動輸出的系統。</p>
+      </div>
+    </section>
+
+    <!-- 訓練迴路 -->
+    <section class="section wrap">
+      <div class="split-layout">
+        <div>
+          <p class="eyebrow">訓練迴路</p>
+          <h2>不是「學過一次」，<br>是把同一個 chunk 練成直覺。</h2>
+          <p>
+            訓練不是機械刷題，而是圍繞同一個語義塊（Semantic Chunk）不斷切換輸入與輸出情境。在不同語境裡讓大腦學會快速提取與重組。
+          </p>
+          <a class="button violet" href="method.html">了解訓練方法 →</a>
+        </div>
+
+        <div class="circuit-board">
+          <div class="board-top">
+            <span>智能訓練室</span>
+            <span>同一語義塊 · 第 4 次相遇</span>
+          </div>
+          <div class="board-inner">
+            <small>SWITCHING CODE 思維腳手架</small>
+            <h3>不必等到「全英文」才開口</h3>
+            <div class="board-chunks">
+              <span>我想</span>
+              <strong>want to</strong>
+              <span>和世界</span>
+              <strong>talk directly</strong>
+            </div>
+            <div class="board-result">
+              ✓ I want to talk directly with the world.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI 伴侶與親自表達 -->
+    <section id="human" class="section wrap human-grid">
+      <div class="human-showcase">
+        <div class="avatar-halo">
+          <img src="assets/ai/nana-avatar-sq.png" alt="ai 娜娜伴侶">
+        </div>
+        <div class="emotion-strip">
+          <div class="emotion-strip-item">
+            <img src="assets/ai/emotions/nana-excited-sq.png" alt="興奮">
+            <span>鼓勵</span>
+          </div>
+          <div class="emotion-strip-item">
+            <img src="assets/ai/emotions/nana-thinking-sq.png" alt="思考">
+            <span>點撥</span>
+          </div>
+          <div class="emotion-strip-item">
+            <img src="assets/ai/emotions/nana-learning-sq.png" alt="自習">
+            <span>陪伴</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="eyebrow">親自表達的溫度</p>
+        <h2>機器讓翻譯更便宜，<br>也讓親自表達更珍貴。</h2>
+        <p class="section-lead">
+          真正會說英文，不只是更快完成一場對話。它讓你聽見語氣裡的幽默、猶豫與善意，也讓世界另一端的人直接感受到真實的你。
+        </p>
+        <div class="statement-box">
+          <b>英文的終點不是考試。</b>
+          <br>是不用隔著冰冷的機器，也能建立有溫度的跨文化友情與真實機會。
+        </div>
+      </div>
+    </section>
+
+    <!-- Portal Callout -->
+    <section class="portal-callout">
+      <div class="wrap">
+        <p class="eyebrow">隨時開始</p>
+        <h2>今天，給自己 15 分鐘。</h2>
+        <p class="lead">從詞塊到句子，讓下一次開口不再心算翻譯。</p>
+        <a class="button" data-product="student" href="/login">開始第一輪訓練 →</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-meta">
+        <a class="brand" href="index.html">
+          <img class="brand-mark" src="assets/ai/brandLogo.svg" alt="ai娜娜">
+          <span class="brand-text">
+            <b>ai 娜娜</b>
+            <small>ainana.c2.world</small>
+          </span>
+        </a>
+        <p>讓英文回歸簡單，用動力與科學迴路驅動真正流利。</p>
+        <small>© 2026 ainana.c2.world · 保留所有權利</small>
+      </div>
+
+      <div class="footer-links">
+        <a href="method.html">訓練方法</a>
+        <a href="#episodes">場景短片</a>
+        <a href="#human">為什麼學</a>
+        <a data-product="student" href="/login">學生端入口</a>
+        <a data-product="sales" href="/sales">營運管理後台</a>
+        <a data-product="console" href="/console">Console 管理</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
