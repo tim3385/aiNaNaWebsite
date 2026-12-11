@@ -1,155 +1,140 @@
-(() => {
-  // 1. 同步產品入口設定
-  const urls = window.AIXUEBA_CONFIG?.productUrls || {};
-  const applyProductUrls = (root = document) => {
-    root.querySelectorAll("[data-product]").forEach((link) => {
-      const url = urls[link.dataset.product];
-      if (url) link.href = url;
-    });
-  };
-  applyProductUrls();
+(function () {
+  var config = window.AIXUEBA_CONFIG || {};
+  var urls = config.productUrls || {};
+  var playlistId = config.playlistId || "";
+  var episodes = Array.isArray(config.episodes) ? config.episodes : [];
 
-  // 2. 行動端漢堡選單折疊互動
-  const menuToggle = document.getElementById("menuToggle");
-  const siteNav = document.getElementById("siteNav");
-  if (menuToggle && siteNav) {
-    menuToggle.addEventListener("click", () => {
-      const isOpen = siteNav.classList.toggle("is-open");
-      menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  function bindProductLinks() {
+    var nodes = document.querySelectorAll("[data-product-link]");
+    nodes.forEach(function (node) {
+      var key = node.getAttribute("data-product-link");
+      if (key && urls[key]) {
+        node.setAttribute("href", urls[key]);
+      }
     });
   }
 
-  // 3. 1 分鐘場景實戰：YouTube 豎屏劇場（Click-to-Load Facade）
-  const episodes = window.AIXUEBA_CONFIG?.episodes || [];
-  const stage = document.getElementById("episodePlayerStage");
-  const tablist = document.getElementById("episodeTablist");
-  const detail = document.getElementById("episodeDetail");
+  function extractYoutubeId(input) {
+    if (!input) return "";
+    var trimmed = String(input).trim();
+    if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+    var match = trimmed.match(
+      /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+    );
+    return match ? match[1] : "";
+  }
 
-  if (!stage || !tablist || !detail || episodes.length === 0) return;
-
-  // 統一解析 11 位 YouTube Video ID（支援 Shorts / Watch / youtu.be / 純 ID）
-  const extractYoutubeId = (input) => {
-    const raw = (input || "").trim();
-    if (!raw) return null;
-    if (/^[0-9A-Za-z_-]{11}$/.test(raw)) return raw;
-    try {
-      const u = new URL(raw);
-      if (u.hostname === "youtu.be") {
-        const id = u.pathname.replace(/^\//, "").split("/")[0];
-        return /^[0-9A-Za-z_-]{11}$/.test(id) ? id : null;
-      }
-      if (u.hostname.endsWith("youtube.com") || u.hostname.endsWith("youtube-nocookie.com")) {
-        const v = u.searchParams.get("v");
-        if (v && /^[0-9A-Za-z_-]{11}$/.test(v)) return v;
-        const match = u.pathname.match(/^\/(?:shorts|embed)\/([0-9A-Za-z_-]{11})/);
-        if (match) return match[1];
-      }
-    } catch {
-      return null;
+  function buildEmbedUrl(ep) {
+    var vid = extractYoutubeId(ep.youtubeUrl);
+    if (vid) {
+      return (
+        "https://www.youtube-nocookie.com/embed/" +
+        encodeURIComponent(vid) +
+        "?autoplay=1&rel=0"
+      );
     }
-    return null;
-  };
+    if (playlistId) {
+      var idx = typeof ep.playlistIndex === "number" ? ep.playlistIndex : 0;
+      return (
+        "https://www.youtube-nocookie.com/embed/videoseries?list=" +
+        encodeURIComponent(playlistId) +
+        "&index=" +
+        encodeURIComponent(String(idx)) +
+        "&autoplay=1&rel=0"
+      );
+    }
+    return "";
+  }
 
-  let activeIndex = 0;
+  function createVideoSlot(ep) {
+    var slot = document.createElement("div");
+    slot.className = "video-slot";
 
-  const renderFacade = (ep) => {
-    stage.innerHTML = "";
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "yt-facade";
-    btn.setAttribute("aria-label", `播放場景短片：${ep.title}`);
+    var facade = document.createElement("button");
+    facade.type = "button";
+    facade.className = "yt-facade" + (ep.poster ? "" : " yt-facade--graphic");
+    facade.setAttribute("aria-label", "播放情景短片：" + ep.title);
 
-    btn.innerHTML = `
-      <img src="${ep.poster}" alt="${ep.title}" loading="lazy">
-      <div class="yt-facade-scrim"></div>
-      <span class="yt-duration">${ep.duration || "0:48"}</span>
-      <span class="yt-play-btn" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-      </span>
-      <div class="yt-facade-caption">
-        <small>${ep.tag}</small>
-        <b>${ep.title}</b>
-      </div>
-    `;
+    if (ep.poster) {
+      var img = document.createElement("img");
+      img.src = ep.poster;
+      img.alt = ep.title;
+      img.loading = "lazy";
+      facade.appendChild(img);
+    } else {
+      var graphic = document.createElement("div");
+      graphic.className = "facade-graphic";
+      graphic.innerHTML =
+        '<span class="facade-num">' +
+        ep.num +
+        "</span>" +
+        '<span class="facade-cat">' +
+        ep.category +
+        "</span>";
+      facade.appendChild(graphic);
+    }
 
-    btn.addEventListener("click", () => {
-      const videoId = extractYoutubeId(ep.youtubeUrl);
-      if (!videoId) {
-        // 誠實回饋：尚未設定 YouTube 連結時不假裝能播
-        btn.classList.add("is-pending");
-        const cap = btn.querySelector(".yt-facade-caption small");
-        if (cap) cap.textContent = "YouTube 影片即將上線 · 請在 config.js 填入 youtubeUrl";
-        return;
-      }
-      const iframe = document.createElement("iframe");
-      iframe.className = "yt-iframe";
-      iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`;
+    var playBadge = document.createElement("span");
+    playBadge.className = "play-badge";
+    playBadge.innerHTML =
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' +
+      "<span>播放短片</span>";
+    facade.appendChild(playBadge);
+
+    facade.addEventListener("click", function () {
+      var embedUrl = buildEmbedUrl(ep);
+      if (!embedUrl) return;
+
+      var iframe = document.createElement("iframe");
+      iframe.src = embedUrl;
       iframe.title = ep.title;
-      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
       iframe.allowFullscreen = true;
-      stage.innerHTML = "";
-      stage.appendChild(iframe);
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.loading = "lazy";
+
+      slot.innerHTML = "";
+      slot.appendChild(iframe);
     });
 
-    stage.appendChild(btn);
-  };
+    slot.appendChild(facade);
+    return slot;
+  }
 
-  const renderDetail = (ep, tabId) => {
-    detail.setAttribute("aria-labelledby", tabId);
-    const chips = (ep.highlights || []).map((item) => `<li>${item}</li>`).join("");
-    detail.innerHTML = `
-      <span class="episode-badge">${ep.tag}</span>
-      <h3>${ep.title}</h3>
-      <div class="episode-story">
-        <p><strong>真實卡點：</strong>${ep.pain}</p>
-        <p><strong>1 分鐘解法：</strong>${ep.solution}</p>
-      </div>
-      <ul class="episode-chips">${chips}</ul>
-      <div class="episode-actions">
-        <a class="button" data-product="student" href="/login">${ep.ctaLabel || "立即體驗"} →</a>
-      </div>
-    `;
-    applyProductUrls(detail);
-  };
+  function renderFeatures() {
+    var grid = document.getElementById("features-grid");
+    if (!grid) return;
 
-  const selectEpisode = (index, moveFocus = false) => {
-    activeIndex = index;
-    const tabs = [...tablist.querySelectorAll('[role="tab"]')];
-    tabs.forEach((tab, i) => {
-      const selected = i === index;
-      tab.setAttribute("aria-selected", selected ? "true" : "false");
-      tab.tabIndex = selected ? 0 : -1;
-      if (selected && moveFocus) tab.focus();
+    grid.innerHTML = "";
+    episodes.forEach(function (ep) {
+      var card = document.createElement("article");
+      card.className = "feature-card";
+
+      var head = document.createElement("div");
+      head.className = "feature-card-head";
+      head.innerHTML =
+        '<span class="feature-meta">' +
+        ep.num +
+        " · " +
+        ep.category +
+        "</span>" +
+        '<p class="feature-pain">' +
+        ep.pain +
+        "</p>" +
+        '<h3 class="feature-title">' +
+        ep.title +
+        "</h3>" +
+        '<p class="feature-desc">' +
+        ep.feature +
+        "</p>";
+
+      card.appendChild(createVideoSlot(ep));
+      card.appendChild(head);
+      grid.appendChild(card);
     });
-    const ep = episodes[index];
-    renderFacade(ep);
-    renderDetail(ep, tabs[index].id);
-  };
+  }
 
-  // 构建 Tablist
-  episodes.forEach((ep, index) => {
-    const tab = document.createElement("button");
-    tab.type = "button";
-    tab.role = "tab";
-    tab.id = `ep-tab-${ep.id}`;
-    tab.className = "episode-tab";
-    tab.setAttribute("aria-selected", index === 0 ? "true" : "false");
-    tab.tabIndex = index === 0 ? 0 : -1;
-    tab.innerHTML = `<small>${ep.tag}</small><span>${ep.title}</span>`;
-
-    tab.addEventListener("click", () => selectEpisode(index));
-    tab.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") {
-        e.preventDefault();
-        selectEpisode((activeIndex + 1) % episodes.length, true);
-      } else if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        selectEpisode((activeIndex - 1 + episodes.length) % episodes.length, true);
-      }
-    });
-
-    tablist.appendChild(tab);
-  });
-
-  selectEpisode(0);
+  bindProductLinks();
+  renderFeatures();
 })();
