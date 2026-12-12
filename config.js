@@ -1,8 +1,7 @@
 /*
  * 靜態官網的唯一執行設定。
  * 1. productUrls：獨立部署至 ainana.c2.world 時，請填入實際產品的完整網址。
- * 2. playlistId：YouTube 播放清單 ID，當單支影片尚未單獨指定 youtubeUrl 時作為預設播放來源。
- * 3. episodes：8 組「痛點 + Feature + 情景短視頻」，依序對應官網兩排（每排 4 個）Feature 卡片。
+ * 2. episodes：8 組「痛點 + Feature + 情景短視頻」，每集同時支援 YouTube（youtubeId）與 Bilibili（bvid）雙線路。
  */
 window.AIXUEBA_CONFIG = {
   productUrls: {
@@ -10,7 +9,6 @@ window.AIXUEBA_CONFIG = {
     android: "#download",
     web: "/login",
   },
-  playlistId: "PLegEHwMrnH8U",
   episodes: [
     {
       id: "game_motivation",
@@ -20,8 +18,8 @@ window.AIXUEBA_CONFIG = {
       title: "把打電動的專注力，搬進學英文",
       feature: "過關式學習路徑、即時回饋與成就機制，新學或複習一眼看清，讓孩子像破關一樣主動學。",
       poster: "assets/episodes/game_motivation/hook.jpg",
-      playlistIndex: 0,
-      youtubeUrl: "",
+      youtubeId: "1441iSn3Qpg",
+      bvid: "BV1y4yPzjEGj",
     },
     {
       id: "focus_plan",
@@ -31,8 +29,8 @@ window.AIXUEBA_CONFIG = {
       title: "學玩雙贏專注計劃",
       feature: "拆解成看得到終點的短任務，先完成小目標再安心玩，告別親子拉鋸戰。",
       poster: "assets/episodes/focus_plan/hook.jpg",
-      playlistIndex: 1,
-      youtubeUrl: "",
+      youtubeId: "WqQjxpW6ULc",
+      bvid: "BV14HyPzSEAx",
     },
     {
       id: "voxel_hard_words",
@@ -42,8 +40,8 @@ window.AIXUEBA_CONFIG = {
       title: "難字表變「我的世界」冒險故事",
       feature: "把錯題難字編進孩子喜歡的方塊主題微型故事，搭配意群斷句與中字英序輔助，看故事就記住。",
       poster: "assets/episodes/voxel_hard_words/hook.jpg",
-      playlistIndex: 2,
-      youtubeUrl: "",
+      youtubeId: "k8iT46I9FT8",
+      bvid: "BV1WtyPz1Ejm",
     },
     {
       id: "direct_listening",
@@ -53,8 +51,8 @@ window.AIXUEBA_CONFIG = {
       title: "聽到就懂，不繞圈拼寫",
       feature: "跳脫「先想拼字再翻譯」的反射，直接建立聲音與語意的連結，練出真正的英文耳朵。",
       poster: "assets/episodes/direct_listening/hook.jpg",
-      playlistIndex: 3,
-      youtubeUrl: "",
+      youtubeId: "rTd73rTsWg0",
+      bvid: "BV1tFyNz9EoT",
     },
     {
       id: "photo_dictation",
@@ -64,8 +62,8 @@ window.AIXUEBA_CONFIG = {
       title: "騰不出手？拍照秒報聽寫",
       feature: "拍下作業本自動辨識單字，設定每字兩遍、間隔秒數與亂序盲聽，手機放桌角標準開唸。",
       poster: "assets/episodes/photo_dictation/hook.jpg",
-      playlistIndex: 4,
-      youtubeUrl: "",
+      youtubeId: "ahOG4qg79nI",
+      bvid: "BV1ssyPzmE8n",
     },
     {
       id: "companion_coach",
@@ -75,8 +73,8 @@ window.AIXUEBA_CONFIG = {
       title: "AI 領學 1 帶 6，你負責給鼓勵",
       feature: "陪練拼的不是外教口音，而是陪伴感。AI 負責標準示範與帶讀，大人只要負責肯定與鼓勵。",
       poster: "assets/episodes/companion_coach/hook.jpg",
-      playlistIndex: 5,
-      youtubeUrl: "",
+      youtubeId: "pki9AQ0EbfE",
+      bvid: "BV1gdyPz4Ec5",
     },
     {
       id: "witness_growth",
@@ -86,8 +84,8 @@ window.AIXUEBA_CONFIG = {
       title: "不用天天盯，成長看得見",
       feature: "每天學了什麼、卡在哪幾個字、本週進步多少，打開成長紀錄一目了然，不必逐題檢查。",
       poster: "assets/episodes/witness_growth/hook.jpg",
-      playlistIndex: 6,
-      youtubeUrl: "",
+      youtubeId: "JWnVt_f1JGE",
+      bvid: "BV1CtyPz1EyT",
     },
     {
       id: "reel_no_subtitles",
@@ -97,8 +95,8 @@ window.AIXUEBA_CONFIG = {
       title: "先盲聽、再看字的片段訓練",
       feature: "用真實短影音片段先盲聽抓關鍵字，再對照字幕驗證，一步步戒掉中文字幕依賴。",
       poster: "assets/episodes/reel_no_subtitles/hook.jpg",
-      playlistIndex: 7,
-      youtubeUrl: "",
+      youtubeId: "_B_N0EzReUA",
+      bvid: "BV1k8yPz5Edv",
     },
   ],
 };
