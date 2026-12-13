@@ -300,12 +300,11 @@ body {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
+  min-height: 520px;
 }
 
 .feature-card {
-  background: var(--surface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -347,6 +346,10 @@ body {
   cursor: pointer;
   display: block;
   text-align: left;
+}
+
+.yt-facade:disabled {
+  cursor: wait;
 }
 
 .yt-facade img {
@@ -424,8 +427,7 @@ body {
 /* Bottom CTA */
 .bottom-cta {
   padding: 48px 0;
-  background: var(--surface);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.92);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
