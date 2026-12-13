@@ -1,96 +1,54 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI 學霸（Ainana）｜把遊戲專注力搬進學英文，每天 10 分鐘看得見進步</title>
+  <title>aiNaNa｜1v1 內驅 自然 母語</title>
   <meta
     name="description"
-    content="專為台灣家庭與自學者打造的 AI 英文學習 App：遊戲化過關路徑、拍照報聽寫、難字變方塊故事、先盲聽再看字，讓孩子主動學、家長不用天天盯。"
+    content="aiNaNa 1v1 內驅自然母語學習系統，支援網頁版與 Android。"
   />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
   <script src="config.js" defer></script>
   <script src="app.js" defer></script>
 </head>
+
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="#top" aria-label="AI 學霸首頁">
-        <span class="brand-mark" aria-hidden="true">A</span>
-        <span class="brand-text">
-          <strong>AI 學霸</strong>
-          <small>Ainana · 英文成長系統</small>
-        </span>
+      <a class="brand" href="#top" aria-label="aiNaNa 首頁">
+        <svg class="brand-logo" width="84" height="28" viewBox="0 0 84 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <text x="0" y="22" font-family="'PingFang TC', 'SF Pro Rounded', -apple-system, sans-serif" font-size="22" font-weight="900" letter-spacing="-0.6">
+            <tspan fill="#ff6b57">aı</tspan><tspan fill="#0d9488">NaNa</tspan>
+          </text>
+          <path d="M19.2 3.8c-.6-.7-1.7-.6-2.2.1-.5-.7-1.6-.8-2.2-.1-.7.7-.6 1.8.1 2.5L17 8.3l2.1-2c.7-.7.8-1.8.1-2.5z" fill="#ff6b57"/>
+        </svg>
+        <span class="brand-tagline">1v1 內驅 自然 母語</span>
       </a>
-      <nav class="nav" aria-label="主導航">
-        <a href="#features">8 大核心特色</a>
-        <a href="#download">下載與使用</a>
-        <a class="btn btn-primary btn-sm" href="#download">立即免費開始</a>
-      </nav>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">台灣家庭 × 自學者首選 · 支援手機 / 平板 / 網頁版</p>
-          <h1>把打電動的專注力，<br />搬進每天 10 分鐘學英文</h1>
-          <p class="lead">
-            不用人肉複讀機、不必天天盯作業。AI 學霸把<strong>拍照報聽寫</strong>、<strong>難字變方塊故事</strong>、<strong>先盲聽再看字</strong>做成看得見終點的過關任務，孩子主動坐下來學，大人只要負責給鼓勵。
-          </p>
-
-          <div class="download-actions" id="download">
-            <a class="btn btn-primary btn-lg" data-product-link="web" href="/login">
-              網頁版立即體驗
-            </a>
-            <a class="btn btn-secondary btn-lg" data-product-link="ios" href="#download">
-              iOS App（App Store）
-            </a>
-            <a class="btn btn-secondary btn-lg" data-product-link="android" href="#download">
-              Android（Google Play）
-            </a>
-          </div>
-          <p class="download-note">
-            跨裝置同步學習紀錄 · 支援國小、國中到成人實戰聽力訓練
-          </p>
+      <div class="container hero-center">
+        <h1>1v1 內驅，自然學好英文</h1>
+        <div class="download-actions" id="download">
+          <a class="btn btn-primary btn-lg" data-product-link="web" href="/login">
+            網頁版立即體驗
+          </a>
+          <a class="btn btn-secondary btn-lg" data-product-link="android" href="#download">
+            Android（Google Play）
+          </a>
         </div>
-
-        <aside class="hero-summary" aria-label="核心體驗亮點">
-          <div class="summary-card">
-            <span class="summary-badge">為什麼家長與學習者都留得住？</span>
-            <ul class="summary-list">
-              <li>
-                <strong>看得到終點</strong>
-                <span>短任務過關設計，寫完就能安心玩，不再拖半小時</span>
-              </li>
-              <li>
-                <strong>煮飯也能陪練</strong>
-                <span>課本一拍自動報聽寫，標準發音、亂序防死背</span>
-              </li>
-              <li>
-                <strong>難字不再枯燥</strong>
-                <span>錯題單字自動編成方塊冒險故事，在語境裡記住</span>
-              </li>
-              <li>
-                <strong>成長一眼看懂</strong>
-                <span>不用逐題盯，下班打開就能看見本週真實進步</span>
-              </li>
-            </ul>
-          </div>
-        </aside>
       </div>
     </section>
 
     <section class="features-section" id="features">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">8 個真實痛點 × 8 支情景實拍</p>
-          <h2>每個功能，都從一個讓人崩潰的日常開始</h2>
-          <p class="section-sub">
-            點擊任一張卡片中的短片，即可直接觀看實際使用情境。
-          </p>
+          <h2>核心功能與實拍場景</h2>
         </div>
 
         <div class="features-grid" id="features-grid" aria-live="polite">
@@ -102,12 +60,11 @@
     <section class="bottom-cta">
       <div class="container bottom-cta-inner">
         <div>
-          <h2>今天就讓英文學習少一點催促、多一點成就感</h2>
-          <p>選擇你手邊最方便的裝置，馬上開始第一輪 10 分鐘任務。</p>
+          <h2>立即開始使用 aiNaNa</h2>
         </div>
         <div class="download-actions">
-          <a class="btn btn-primary btn-lg" data-product-link="web" href="/login">網頁版立即開始</a>
-          <a class="btn btn-secondary btn-lg" data-product-link="ios" href="#download">iOS / Android 下載</a>
+          <a class="btn btn-primary btn-lg" data-product-link="web" href="/login">網頁版立即體驗</a>
+          <a class="btn btn-secondary btn-lg" data-product-link="android" href="#download">Android（Google Play）</a>
         </div>
       </div>
     </section>
@@ -115,9 +72,9 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>© 2026 AI 學霸（Ainana）· ainana.c2.world</span>
-      <span>支援 iOS / Android / 現代瀏覽器</span>
+      <span>© 2026 aiNaNa · ainana.c2.world</span>
     </div>
   </footer>
 </body>
+
 </html>
