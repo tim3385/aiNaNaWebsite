@@ -18,7 +18,7 @@ window.AIXUEBA_CONFIG = {
       title: "把打電動的專注力，搬進學英文",
       feature: "過關式學習路徑、即時回饋與成就機制，新學或複習一眼看清，讓孩子像破關一樣主動學。",
       poster: "assets/episodes/game_motivation/hook.webp",
-      youtubeId: "1441iSn3Qpg",
+      youtubeId: "7OaqKKmMYHY",
       bvid: "BV1y4yPzjEGj",
     },
     {
