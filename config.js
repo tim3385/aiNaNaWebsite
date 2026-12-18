@@ -5,9 +5,7 @@
  */
 window.AIXUEBA_CONFIG = {
   productUrls: {
-    ios: "#download",
-    android: "#download",
-    web: "/login",
+    web: "https://applite.c2.world?brandId=aixueba&extensionId=ainana",
   },
   episodes: [
     {
