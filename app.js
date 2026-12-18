@@ -44,54 +44,37 @@
     });
   }
 
-  function readCachedRoute() {
-    try {
-      var cached = sessionStorage.getItem(ROUTE_CACHE_KEY);
-      if (cached === "youtube" || cached === "bilibili") return cached;
-    } catch (_) {}
-    return "";
-  }
-
-  function writeCachedRoute(route) {
-    try {
-      sessionStorage.setItem(ROUTE_CACHE_KEY, route);
-    } catch (_) {}
-  }
-
-  // 頁面載入時靜默探測 YouTube 連通性（1.5 秒逾時），同分頁 Session 快取避免重複等待
+  // 頁面載入時靜默探測 YouTube 圖片載入（1.5 秒逾時），避免 no-cors 假陽性與舊 Session 快取殘留
   var sourceReadyPromise = (function detectVideoSource() {
-    var cached = readCachedRoute();
-    if (cached) {
-      preconnectWinningSource(cached);
-      return Promise.resolve(cached);
-    }
-    if (typeof AbortController === "undefined") {
-      preconnectWinningSource("youtube");
-      return Promise.resolve("youtube");
-    }
-
-    var ctrl = new AbortController();
-    var timer = setTimeout(function () {
-      ctrl.abort();
-    }, 1500);
-
-    return fetch("https://www.youtube.com/favicon.ico", {
-      mode: "no-cors",
-      cache: "no-store",
-      signal: ctrl.signal,
-    })
-      .then(function () {
-        clearTimeout(timer);
-        writeCachedRoute("youtube");
-        preconnectWinningSource("youtube");
-        return "youtube";
-      })
-      .catch(function () {
-        clearTimeout(timer);
-        writeCachedRoute("bilibili");
+    return new Promise(function (resolve) {
+      var settled = false;
+      var img = new Image();
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        img.src = "";
         preconnectWinningSource("bilibili");
-        return "bilibili";
-      });
+        resolve("bilibili");
+      }, 1500);
+
+      img.onload = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        preconnectWinningSource("youtube");
+        resolve("youtube");
+      };
+
+      img.onerror = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        preconnectWinningSource("bilibili");
+        resolve("bilibili");
+      };
+
+      img.src = "https://i.ytimg.com/vi/7OaqKKmMYHY/default.jpg?t=" + Date.now();
+    });
   })();
 
   function buildEmbedUrl(ep, source) {
