@@ -5,7 +5,7 @@
  */
 window.AIXUEBA_CONFIG = {
   productUrls: {
-    web: "https://applite.c2.world?brandId=c2world&extensionId=ainana",
+    web: "https://applite.c2.world?brandId=c2world&extensionId=naturenative",
   },
   episodes: [
     {
